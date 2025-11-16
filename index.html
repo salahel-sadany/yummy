@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Yummy</title>
+
+    <link
+      rel="shortcut icon"
+      href="https://routeegy.github.io/YummyExam/imgs/logo.png"
+      type="image/x-icon"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script defer type="module" src="main.js"></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="nav flex-column-between">
+        <ul id="site-navigation" class="site-navigation" role="list">
+          <li style="--index: 1"><a href="/search">Search</a></li>
+          <li style="--index: 2"><a href="/categories">Categories</a></li>
+          <li style="--index: 3"><a href="/area">Area</a></li>
+          <li style="--index: 4"><a href="/ingredients">Ingredients</a></li>
+          <li style="--index: 5"><a href="/contact">Contact Us</a></li>
+        </ul>
+
+        <div>
+          <div>
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-solid fa-globe"></i>
+          </div>
+
+          <p>Copyright Â© 2019 All Rights Reserved.</p>
+        </div>
+      </nav>
+
+      <div class="side flex-column-between background-accent-main">
+        <a href="/">
+          <img
+            class="logo"
+            src="https://routeegy.github.io/YummyExam/imgs/logo.png"
+          />
+        </a>
+
+        <button aria-controls="site-navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+          <i class="fa-solid fa-x"></i>
+        </button>
+
+        <div class="flex-column-between icons-share">
+          <i class="fa-solid fa-globe"></i>
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="content"></main>
+
+    <template id="meals-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <ul class="grid-auto-fit" id="meals" role="list"></ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="details-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <div class="details">
+            <div class="image-box">hello details</div>
+            <div class="text-box"></div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="categories-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <ul class="grid-auto-fit" id="categories" role="list"></ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="area-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <ul class="grid-auto-fit" id="areas" role="list"></ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="ingredients-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <ul class="grid-auto-fit" id="ingredients" role="list"></ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="search-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <div class="search">
+            <input type="text" id="searchName" placeholder="Search by name" />
+            <input
+              type="text"
+              id="searchLetter"
+              placeholder="Search by first letter"
+              maxlength="1"
+            />
+          </div>
+
+          <ul class="grid-auto-fit" id="meals" role="list"></ul>
+        </div>
+      </section>
+    </template>
+
+    <template id="contact-page-template">
+      <section class="section">
+        <div class="wrapper">
+          <form id="contact">
+            <input type="text" placeholder="Enter Your Name" />
+            <input type="email" placeholder="Enter Your Email" />
+            <input type="text" placeholder="Enter Your Phone" />
+            <input type="number" placeholder="Enter Your Age" />
+            <input type="password" placeholder="Enter Your Password" />
+            <input type="password" placeholder="Repassword" />
+
+            <button class="btn">Submit</button>
+          </form>
+        </div>
+      </section>
+    </template>
+
+    <script
+      src="https://kit.fontawesome.com/d943adc6a2.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
