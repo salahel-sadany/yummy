@@ -453,6 +453,7 @@
       border: 1px solid var(--background-accent-main);
       outline: none;
       padding: 0.5rem 1rem;
+      width: 100%;
 
       border-radius: var(--border-radius-1);
     }
@@ -465,6 +466,17 @@
 
       grid-column: 1/-1;
       justify-self: center;
+    }
+
+    .error-message {
+      color: var(--clr-red-700);
+      background-color: var(--clr-red-100);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius-1);
+    }
+
+    #submitBtn[disabled='true'] {
+      cursor: not-allowed;
     }
   }
 }

@@ -126,14 +126,31 @@
       <section class="section">
         <div class="wrapper">
           <form id="contact">
-            <input type="text" placeholder="Enter Your Name" />
-            <input type="email" placeholder="Enter Your Email" />
-            <input type="text" placeholder="Enter Your Phone" />
-            <input type="number" placeholder="Enter Your Age" />
-            <input type="password" placeholder="Enter Your Password" />
-            <input type="password" placeholder="Repassword" />
-
-            <button class="btn">Submit</button>
+            <div class="form-group">
+              <input type="text" placeholder="Enter Your Name" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Enter Your Email" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="Enter Your Phone" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <div class="form-group">
+              <input type="number" placeholder="Enter Your Age" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <div class="form-group">
+              <input type="password" placeholder="Enter Your Password" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <div class="form-group">
+              <input type="password" placeholder="Repassword" />
+              <p hidden class="error-message text-center"></p>
+            </div>
+            <button disabled="true" id="submitBtn" class="btn">Submit</button>
           </form>
         </div>
       </section>

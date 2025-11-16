@@ -8,8 +8,13 @@ export class ContactPage extends HTMLElement {
     const content = template.content.cloneNode(true);
     this.appendChild(content);
 
-    this.form = this.querySelector('#contact');
-    this.inputs = this.querySelectorAll('input');
+    const form = this.querySelector('#contact');
+    const inputs = this.querySelectorAll('input');
+    const submitBtn = this.querySelector('#submitBtn');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
 
     this.validationRules = {
       name: {
@@ -35,7 +40,7 @@ export class ContactPage extends HTMLElement {
       },
     };
 
-    this.inputs.forEach((input, index) => {
+    inputs.forEach((input, index) => {
       const inputNames = [
         'name',
         'email',
@@ -46,11 +51,41 @@ export class ContactPage extends HTMLElement {
       ];
       input.dataset.name = inputNames[index];
 
-      input.addEventListener('input', () => this.validateInput(input));
+      input.addEventListener('input', () => {
+        this.validateInput(input, index);
+        this.toggleSubmitButton();
+      });
     });
   }
 
-  validateInput(input) {}
+  validateInput(input, index) {
+    const formGroups = this.querySelectorAll('.form-group');
+    const msg = formGroups[index].querySelector('.error-message');
+    msg.hidden = true;
+
+    if (!this.validationRules[input.dataset.name].regex.test(input.value)) {
+      msg.textContent = this.validationRules[input.dataset.name].errorMessage;
+      msg.hidden = false;
+    } else {
+      msg.hidden = true;
+    }
+  }
+
+  toggleSubmitButton() {
+    const submitBtn = this.querySelector('#submitBtn');
+    const inputs = this.querySelectorAll('input');
+
+    let allValid = true;
+
+    inputs.forEach((input, index) => {
+      const rule = this.validationRules[input.dataset.name];
+      if (rule && !rule.regex.test(input.value)) {
+        allValid = false;
+      }
+    });
+
+    submitBtn.setAttribute('disabled', !allValid);
+  }
 }
 
 customElements.define('contact-page', ContactPage);
